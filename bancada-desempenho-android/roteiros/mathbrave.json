@@ -1,0 +1,32 @@
+{
+  "jogo": "MathBrave",
+  "descricao": "Roteiro adaptável de exemplo para medir a versão instalada do MathBrave. Ajuste etapas, tempos e coordenadas ao menu real do jogo.",
+  "menu": {
+    "metodo": "manual",
+    "tempo_maximo_s": 90,
+    "intervalo_s": 0.5,
+    "nota": "Por omissão o operador carrega Enter quando o menu aceitar toques. Para automatizar: metodo=uiautomator com seletor {texto, resource_id ou descricao} ou metodo=logcat com regex."
+  },
+  "assentar_menu_s": 1.0,
+  "minimo_fotogramas": 30,
+  "limiar_fotograma_ms": 16.7,
+  "etapas": [
+    {
+      "nome": "abertura_menu",
+      "acao": "esperar",
+      "segundos": 4
+    },
+    {
+      "nome": "tocar_comecar",
+      "acao": "tocar",
+      "x": 540,
+      "y": 1500
+    },
+    {
+      "nome": "primeiro_exercicio",
+      "acao": "esperar",
+      "segundos": 12
+    }
+  ],
+  "notas": "Exemplo: o toque em (540, 1500) deve corresponder ao botão de começar/operação. Ajuste ao ecrã e ao fluxo reais. A memória é amostrada no menu e depois de cada etapa."
+}

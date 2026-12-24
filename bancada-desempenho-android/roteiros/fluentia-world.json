@@ -1,0 +1,32 @@
+{
+  "jogo": "Fluentia World",
+  "descricao": "Roteiro adaptável de exemplo para medir a versão instalada do Fluentia World. Ajuste nomes de etapas, tempos e coordenadas ao menu real do jogo.",
+  "menu": {
+    "metodo": "manual",
+    "tempo_maximo_s": 90,
+    "intervalo_s": 0.5,
+    "nota": "Por omissão o operador carrega Enter quando o menu aceitar toques. Para automatizar: metodo=uiautomator com seletor {texto, resource_id ou descricao} dentro da árvore da app, ou metodo=logcat com regex."
+  },
+  "assentar_menu_s": 1.0,
+  "minimo_fotogramas": 30,
+  "limiar_fotograma_ms": 16.7,
+  "etapas": [
+    {
+      "nome": "abertura_menu",
+      "acao": "esperar",
+      "segundos": 3
+    },
+    {
+      "nome": "interacao_inicial",
+      "acao": "tocar",
+      "x": 540,
+      "y": 1320
+    },
+    {
+      "nome": "partida_em_curso",
+      "acao": "esperar",
+      "segundos": 8
+    }
+  ],
+  "notas": "Coordenadas de exemplo para um ecrã 1080x2400. Substitua-as pelas posições reais do jogo. A memória PSS é amostrada no menu e depois de cada etapa. A fluidez só é medida se houver pelo menos 30 fotogramas."
+}

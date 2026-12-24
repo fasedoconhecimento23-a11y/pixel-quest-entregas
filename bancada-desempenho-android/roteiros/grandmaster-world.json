@@ -1,0 +1,32 @@
+{
+  "jogo": "GrandMaster World",
+  "descricao": "Roteiro adaptável de exemplo para medir a versão instalada do GrandMaster World. Ajuste etapas, tempos e coordenadas ao menu real do jogo.",
+  "menu": {
+    "metodo": "manual",
+    "tempo_maximo_s": 90,
+    "intervalo_s": 0.5,
+    "nota": "Por omissão o operador carrega Enter quando o menu aceitar toques. Para automatizar: metodo=uiautomator com seletor {texto, resource_id ou descricao} ou metodo=logcat com regex."
+  },
+  "assentar_menu_s": 1.0,
+  "minimo_fotogramas": 30,
+  "limiar_fotograma_ms": 16.7,
+  "etapas": [
+    {
+      "nome": "abertura_menu",
+      "acao": "esperar",
+      "segundos": 4
+    },
+    {
+      "nome": "tocar_partida",
+      "acao": "tocar",
+      "x": 540,
+      "y": 1400
+    },
+    {
+      "nome": "partida_rapida",
+      "acao": "esperar",
+      "segundos": 15
+    }
+  ],
+  "notas": "Exemplo: o toque em (540, 1400) deve corresponder a uma partida rápida. Os tempos do xadrez podem ser longos; use esperas que representem o uso real e não altere a app."
+}

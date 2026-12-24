@@ -1,0 +1,32 @@
+{
+  "jogo": "Dragon Duel privado",
+  "descricao": "Roteiro adaptável de exemplo para medir a versão instalada do Dragon Duel privado. Ajuste etapas, tempos e coordenadas ao menu real do jogo. Não inclui dados nem código privados.",
+  "menu": {
+    "metodo": "manual",
+    "tempo_maximo_s": 90,
+    "intervalo_s": 0.5,
+    "nota": "Por omissão o operador carrega Enter quando o menu aceitar toques. Para automatizar: metodo=uiautomator com seletor {texto, resource_id ou descricao} ou metodo=logcat com regex."
+  },
+  "assentar_menu_s": 1.0,
+  "minimo_fotogramas": 30,
+  "limiar_fotograma_ms": 16.7,
+  "etapas": [
+    {
+      "nome": "abertura_menu",
+      "acao": "esperar",
+      "segundos": 4
+    },
+    {
+      "nome": "tocar_duelo",
+      "acao": "tocar",
+      "x": 540,
+      "y": 1300
+    },
+    {
+      "nome": "duelo_em_curso",
+      "acao": "esperar",
+      "segundos": 15
+    }
+  ],
+  "notas": "Exemplo: o toque em (540, 1300) deve corresponder a «Duelo» ou «Praticar». Use apenas um APK de teste instalado expressamente pelo operador; a bancada nunca instala nem apaga dados sozinha."
+}

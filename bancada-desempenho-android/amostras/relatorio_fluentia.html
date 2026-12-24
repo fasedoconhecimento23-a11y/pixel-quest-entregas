@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bancada de Desempenho Android — Fluentia World</title>
+<style>
+:root{--fundo:#f3f5f9;--cartao:#fff;--tinta:#172033;--suave:#5b6475;--linha:#dde2ec;
+--azul:#1d4e89;--vermelho:#a3231b;--vermelho-fundo:#fdecea;--verde:#1c6b45;
+--verde-fundo:#e8f6ee;--ambar:#7a4d05;--ambar-fundo:#fff4dc;--cinza-fundo:#eef1f6;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);
+font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:1.65rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.2rem;margin:0 0 12px}
+h3{font-size:1.02rem;margin:0 0 4px}
+p{margin:.4rem 0}
+small{color:var(--suave)}
+code{font:0.9em ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--cinza-fundo);
+padding:1px 5px;border-radius:4px;word-break:break-word}
+.cabecalho{margin-bottom:18px}
+.subtitulo{color:var(--suave);margin:0}
+.faixa{border-radius:10px;padding:14px 16px;margin:14px 0;border:1px solid transparent}
+.faixa h2{margin-bottom:4px}
+.amostra{background:var(--ambar-fundo);border-color:#eccf94;color:#4a3206}
+.real{background:var(--verde-fundo);border-color:#b5ddc5;color:#123d28}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;
+padding:18px 20px;margin:16px 0;box-shadow:0 1px 2px rgba(23,32,51,.04)}
+.cartao > h2{border-bottom:1px solid var(--linha);padding-bottom:8px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.bloco{background:var(--fundo);border:1px solid var(--linha);border-radius:8px;padding:12px 14px}
+.bloco h3{color:var(--azul)}
+.rolar{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--linha);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--fundo);font-weight:600;white-space:nowrap}
+tr.grupo td{background:var(--cinza-fundo);font-weight:600;color:var(--suave);
+text-transform:uppercase;font-size:.75rem;letter-spacing:.05em;padding:6px 10px}
+td.num,th.num{text-align:right;white-space:nowrap}
+.etiqueta{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;
+font-weight:600;white-space:nowrap}
+.v-regressao{background:var(--vermelho-fundo);color:var(--vermelho)}
+.v-melhoria{background:var(--verde-fundo);color:var(--verde)}
+.v-neutro{background:var(--cinza-fundo);color:var(--suave)}
+.v-nao{background:var(--ambar-fundo);color:var(--ambar)}
+.regressao-lista{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.regressao-lista li{background:var(--vermelho-fundo);border:1px solid #f0c2bc;
+border-radius:8px;padding:12px 14px}
+.regressao-lista .valor{font-size:1.05rem;color:var(--vermelho);font-weight:700}
+.lista-avisos{margin:.5rem 0 0;padding-left:20px;color:var(--ambar)}
+.lista-avisos li{margin:.25rem 0}
+.medido-ok{color:var(--verde);font-weight:600}
+.nao-medido{color:var(--ambar);font-weight:600}
+.rodape{color:var(--suave);font-size:.85rem;margin-top:22px;text-align:center}
+ul.eventos{padding-left:20px;margin:.4rem 0}
+ul.eventos li{margin:.3rem 0}
+@media print{body{background:#fff}.cartao{break-inside:avoid;box-shadow:none}}
+@media (max-width:640px){main{padding:18px 10px 40px}.cartao{padding:14px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header class="cabecalho">
+<h1>Bancada de Desempenho Android — Fluentia World</h1>
+<p class="subtitulo">Relatório de comparação entre duas versões do mesmo jogo · app
+<code>com.exemplo.fluentiaworld</code></p>
+<p class="subtitulo">A — referência: <strong>A — 1.0.0 (amostra) · 1.0.0 (código 10)</strong> &nbsp;|&nbsp;
+B — candidata: <strong>B — 1.1.0 (amostra) · 1.1.0 (código 11)</strong></p>
+</header>
+<div class="faixa amostra"><h2>Amostra com dados fictícios</h2><p><strong>Estado: medições reais por fazer.</strong> Esta amostra foi gerada com dados fictícios para validar a ferramenta. Não representa nenhum jogo nem aparelho real. Para medir a sério, ligue um Android físico por USB e use <code>bancada.py medir</code> em cada versão instalada.</p></div>
+<section class="cartao" id="piorou"><h2>O que piorou</h2>
+<ul class="regressao-lista">
+<li><h3>Etapa: Arranque a frio até menu utilizável</h3><p class="valor">Regressão: +1 130 ms (+50,6 %) em B face a A.</p><p>Mediana: A <strong>2 235 ms</strong> → B <strong>3 365 ms</strong>. Ruído observado (maior amplitude): 90 ms. Repetições válidas: A n=3 · B n=3.</p></li>
+<li><h3>Etapa: Memória na sessão — partida_em_curso</h3><p class="valor">Regressão: +134,4 MB (+65,9 %) em B face a A.</p><p>Mediana: A <strong>203,8 MB</strong> → B <strong>338,2 MB</strong>. Ruído observado (maior amplitude): 6,5 MB. Repetições válidas: A n=3 · B n=3.</p></li>
+<li><h3>Etapa: Bloqueios (ANR)</h3><p class="valor">Regressão: +1 em B face a A.</p><p>Mediana: A <strong>0</strong> → B <strong>1</strong>. Ruído observado (maior amplitude): 0. Repetições válidas: A n=3 · B n=3.</p></li>
+</ul>
+<h3 style='margin-top:14px'>Não medido</h3><ul>
+<li><span class='nao-medido'>Não medido</span> — Fluidez — fotograma P90 <small>(B: apenas 12 fotogramas (mínimo 30) — não medido)</small></li>
+<li><span class='nao-medido'>Não medido</span> — Fluidez — fotogramas acima de 16,7 ms <small>(B: apenas 12 fotogramas (mínimo 30) — não medido)</small></li>
+</ul>
+</section>
+<section class="cartao" id="comparacao"><h2>Tabela de comparação por etapa</h2>
+<div class="rolar"><table><thead><tr><th>Etapa</th><th>A — mediana e dispersão</th><th>B — mediana e dispersão</th><th class="num">Diferença (B − A)</th><th class="num">Ruído observado</th><th>Veredicto</th></tr></thead><tbody>
+<tr class="grupo"><td colspan="6">Arranque</td></tr>
+<tr><th scope='row'>Arranque a frio até menu utilizável<br><small>Arranque</small></th><td><strong>2 235 ms</strong><br><small>n=3 · mín 2 205 · máx 2 275 · amplitude 70 · MAD 30</small></td><td><strong>3 365 ms</strong><br><small>n=3 · mín 3 315 · máx 3 405 · amplitude 90 · MAD 40</small></td><td class="num"><strong>+1 130 ms</strong><br><small>+50,6 %</small></td><td class="num">90 ms</td><td><span class="etiqueta v-regressao">Regressão</span></td></tr>
+<tr class="grupo"><td colspan="6">Memória</td></tr>
+<tr><th scope='row'>Memória no menu (PSS)<br><small>Memória</small></th><td><strong>181,8 MB</strong><br><small>n=3 · mín 181,2 · máx 182,6 · amplitude 1,4 · MAD 0,6</small></td><td><strong>182,9 MB</strong><br><small>n=3 · mín 182,6 · máx 183,5 · amplitude 0,9 · MAD 0,3</small></td><td class="num"><strong>+1,1 MB</strong><br><small>+0,6 %</small></td><td class="num">1,4 MB</td><td><span class="etiqueta v-neutro">Sem diferença acima do ruído</span></td></tr>
+<tr><th scope='row'>Memória na sessão — abertura_menu<br><small>Memória</small></th><td><strong>195,6 MB</strong><br><small>n=3 · mín 194,9 · máx 196,4 · amplitude 1,5 · MAD 0,7</small></td><td><strong>196,2 MB</strong><br><small>n=3 · mín 195,9 · máx 196,8 · amplitude 0,9 · MAD 0,3</small></td><td class="num"><strong>+0,6 MB</strong><br><small>+0,3 %</small></td><td class="num">1,5 MB</td><td><span class="etiqueta v-neutro">Sem diferença acima do ruído</span></td></tr>
+<tr><th scope='row'>Memória na sessão — interacao_inicial<br><small>Memória</small></th><td><strong>200,4 MB</strong><br><small>n=3 · mín 199,7 · máx 201,2 · amplitude 1,5 · MAD 0,7</small></td><td><strong>199,9 MB</strong><br><small>n=3 · mín 199,1 · máx 200,6 · amplitude 1,5 · MAD 0,7</small></td><td class="num"><strong>-0,5 MB</strong><br><small>-0,2 %</small></td><td class="num">1,5 MB</td><td><span class="etiqueta v-neutro">Sem diferença acima do ruído</span></td></tr>
+<tr><th scope='row'>Memória na sessão — partida_em_curso<br><small>Memória</small></th><td><strong>203,8 MB</strong><br><small>n=3 · mín 203,1 · máx 204,9 · amplitude 1,8 · MAD 0,7</small></td><td><strong>338,2 MB</strong><br><small>n=3 · mín 336,0 · máx 342,5 · amplitude 6,5 · MAD 2,2</small></td><td class="num"><strong>+134,4 MB</strong><br><small>+65,9 %</small></td><td class="num">6,5 MB</td><td><span class="etiqueta v-regressao">Regressão</span></td></tr>
+<tr class="grupo"><td colspan="6">Fluidez</td></tr>
+<tr><th scope='row'>Fluidez — fotograma P90<br><small>Fluidez</small></th><td><strong>15,5 ms</strong><br><small>n=3 · mín 15,5 · máx 15,5 · amplitude 0 · MAD 0</small></td><td><span class="nao-medido">não medido</span><br><small>apenas 12 fotogramas (mínimo 30) — não medido</small></td><td class="num">—</td><td class="num">—</td><td><span class="etiqueta v-nao">Não medido</span><br><small>Sem medições válidas em B.</small></td></tr>
+<tr><th scope='row'>Fluidez — fotogramas acima de 16,7 ms<br><small>Fluidez</small></th><td><strong>3,3 %</strong><br><small>n=3 · mín 3,3 · máx 3,3 · amplitude 0,0 · MAD 0,0</small></td><td><span class="nao-medido">não medido</span><br><small>apenas 12 fotogramas (mínimo 30) — não medido</small></td><td class="num">—</td><td class="num">—</td><td><span class="etiqueta v-nao">Não medido</span><br><small>Sem medições válidas em B.</small></td></tr>
+<tr class="grupo"><td colspan="6">Estabilidade</td></tr>
+<tr><th scope='row'>Bloqueios (ANR)<br><small>Estabilidade</small></th><td><strong>0</strong><br><small>n=3 · mín 0 · máx 0 · amplitude 0 · MAD 0</small></td><td><strong>1</strong><br><small>n=3 · mín 1 · máx 1 · amplitude 0 · MAD 0</small></td><td class="num"><strong>+1</strong></td><td class="num">0</td><td><span class="etiqueta v-regressao">Regressão</span></td></tr>
+<tr><th scope='row'>Encerramentos (falhas)<br><small>Estabilidade</small></th><td><strong>0</strong><br><small>n=3 · mín 0 · máx 0 · amplitude 0 · MAD 0</small></td><td><strong>0</strong><br><small>n=3 · mín 0 · máx 0 · amplitude 0 · MAD 0</small></td><td class="num"><strong>0</strong></td><td class="num">0</td><td><span class="etiqueta v-neutro">Sem diferença acima do ruído</span></td></tr>
+</tbody></table></div>
+<p><small>Regra: há regressão apenas quando a mediana de B é pior (maior) do que a de A e a diferença é maior do que o ruído observado (maior amplitude entre A e B). Todos os indicadores são «quanto menor, melhor». São necessárias pelo menos 2 medições válidas por versão.</small></p>
+</section>
+<section class="cartao" id="aparelho"><h2>Aparelho, versões e condições</h2><div class="rolar"><table><thead><tr><th>Campo</th><th>A — referência</th><th>B — candidata</th></tr></thead><tbody><tr><th colspan='3'>Aparelho (o mesmo nas duas medições)</th></tr><tr><th scope='row'>Fabricante / modelo</th><td>Fabricante fictício Modelo de amostra</td><td>Fabricante fictício Modelo de amostra</td></tr><tr><th scope='row'>Versão Android</th><td>14</td><td>14</td></tr><tr><th scope='row'>Nível API (SDK)</th><td>34</td><td>34</td></tr><tr><th scope='row'>Identificador da série (hash)</th><td>e818e175ad62b1aa</td><td>e818e175ad62b1aa</td></tr><tr><th colspan='3'>Versões medidas</th></tr><tr><th scope='row'>Etiqueta</th><td>A — 1.0.0 (amostra)</td><td>B — 1.1.0 (amostra)</td></tr><tr><th scope='row'>Versão instalada (versionName / código)</th><td>1.0.0 / 10</td><td>1.1.0 / 11</td></tr><tr><th scope='row'>Repetições pedidas</th><td>3</td><td>3</td></tr><tr><th scope='row'>Medição interrompida</th><td>não</td><td>não</td></tr><tr><th colspan='3'>Condições registadas</th></tr><tr><th scope='row'>Bateria (%)</th><td>78</td><td>78</td></tr><tr><th scope='row'>A carregar</th><td>não</td><td>não</td></tr><tr><th scope='row'>Temperatura da bateria (°C)</th><td>31.5</td><td>31.5</td></tr><tr><th scope='row'>Brilho (valor do sistema)</th><td>145</td><td>145</td></tr><tr><th scope='row'>Ecrã aceso</th><td>sim</td><td>sim</td></tr><tr><th scope='row'>Método do menu</th><td>manual</td><td>manual</td></tr><tr><th scope='row'>Notas do operador</th><td>Amostra fictícia gerada pelo simulador local.</td><td>Amostra fictícia gerada pelo simulador local.</td></tr><tr><th scope='row'>Hora local da medição</th><td>2026-12-24T08:34:48+00:00</td><td>2026-12-24T08:34:48+00:00</td></tr></tbody></table></div><p><small>Roteiro: <code>/workspace/chats/c50c91ead66fc2e9fe95e5ef/files/bancada-desempenho-android/roteiros/fluentia-world.json</code> · hash <code>a35e937a7a06743a</code> (igual nas duas medições). Os valores marcados como «não disponível» não foram lidos do aparelho.</small></p></section>
+<section class="cartao" id="valores"><h2>Valores por repetição</h2>
+<div class="rolar"><table><thead><tr><th>Etapa</th><th>A — referência</th><th>B — candidata</th></tr></thead><tbody>
+<tr><th scope='row'>Arranque a frio até menu utilizável<br><small>ms</small></th><td>R1: 2 205 · R2: 2 275 · R3: 2 235</td><td>R1: 3 315 · R2: 3 405 · R3: 3 365</td></tr>
+<tr><th scope='row'>Memória no menu (PSS)<br><small>MB</small></th><td>R1: 181,8 · R2: 182,6 · R3: 181,2</td><td>R1: 182,9 · R2: 183,5 · R3: 182,6</td></tr>
+<tr><th scope='row'>Memória na sessão — abertura_menu<br><small>MB</small></th><td>R1: 195,6 · R2: 196,4 · R3: 194,9</td><td>R1: 196,2 · R2: 196,8 · R3: 195,9</td></tr>
+<tr><th scope='row'>Memória na sessão — interacao_inicial<br><small>MB</small></th><td>R1: 200,4 · R2: 201,2 · R3: 199,7</td><td>R1: 199,9 · R2: 200,6 · R3: 199,1</td></tr>
+<tr><th scope='row'>Memória na sessão — partida_em_curso<br><small>MB</small></th><td>R1: 203,8 · R2: 204,9 · R3: 203,1</td><td>R1: 336,0 · R2: 342,5 · R3: 338,2</td></tr>
+<tr><th scope='row'>Fluidez — fotograma P90<br><small>ms</small></th><td>R1: 15,5 · R2: 15,5 · R3: 15,5</td><td><span class="nao-medido">não medido</span></td></tr>
+<tr><th scope='row'>Fluidez — fotogramas acima de 16,7 ms<br><small>%</small></th><td>R1: 3,3 · R2: 3,3 · R3: 3,3</td><td><span class="nao-medido">não medido</span></td></tr>
+<tr><th scope='row'>Bloqueios (ANR)<br><small>contagem</small></th><td>R1: 0 · R2: 0 · R3: 0</td><td>R1: 1 · R2: 1 · R3: 1</td></tr>
+<tr><th scope='row'>Encerramentos (falhas)<br><small>contagem</small></th><td>R1: 0 · R2: 0 · R3: 0</td><td>R1: 0 · R2: 0 · R3: 0</td></tr>
+</tbody></table></div>
+<p><small>R = número da repetição. As medianas, amplitudes e MAD usam só as repetições com valor medido. Uma repetição falhada não contribui com nenhum valor inventado.</small></p></section>
+<section class="cartao" id="eventos"><h2>Bloqueios e encerramentos observados</h2><div class="grade"><div class='bloco'><h3>A — A — 1.0.0 (amostra) · 1.0.0 (código 10)</h3><p class='medido-ok'>Nenhum bloqueio (ANR), encerramento (falha) ou processo terminado observado nas 3 repetições monitorizadas.</p></div><div class='bloco'><h3>B — B — 1.1.0 (amostra) · 1.1.0 (código 11)</h3><ul class='eventos'><li>Repetição 1 · <strong>Bloqueio (ANR)</strong> · 12,60 s após o arranque<br><small>[0,1234,com.exemplo.fluentiaworld,0,ANR in com.exemplo.fluentiaworld (simulado) — UI bloqueada]</small></li><li>Repetição 2 · <strong>Bloqueio (ANR)</strong> · 13,60 s após o arranque<br><small>[0,1234,com.exemplo.fluentiaworld,0,ANR in com.exemplo.fluentiaworld (simulado) — UI bloqueada]</small></li><li>Repetição 3 · <strong>Bloqueio (ANR)</strong> · 12,80 s após o arranque<br><small>[0,1234,com.exemplo.fluentiaworld,0,ANR in com.exemplo.fluentiaworld (simulado) — UI bloqueada]</small></li></ul></div></div><p><small>Lidos do logcat desde o arranque de cada repetição, antes da paragem forçada do fim da sessão. «Processo terminado» é informativo e não conta como falha. Se o logcat não puder ser lido, o indicador fica «não medido».</small></p></section>
+<section class="cartao" id="metodo"><h2>Método, regra de decisão e limites</h2><ul><li><strong>Arranque a frio até o menu utilizável:</strong> a app é parada com <code>am force-stop</code> (não desinstala nem apaga dados), depois é lançada. O tempo conta desde o lançamento até o sinal de menu utilizável: manual (o operador assinala «menu utilizável»). O <code>TotalTime</code> do <code>am start -W</code> fica guardado só como informação — não é o tempo até o menu aceitar toques.</li><li><strong>Memória:</strong> PSS total de <code>dumpsys meminfo &lt;app&gt;</code>, em MB, amostrada no menu e depois de cada etapa do roteiro.</li><li><strong>Fluidez:</strong> fotogramas de <code>gfxinfo &lt;app&gt; framestats</code>. Só é dada como medida com pelo menos 30 fotogramas; caso contrário fica «não medido». Limiar de fotograma lento: 16,7 ms.</li><li><strong>Bloqueios e encerramentos:</strong> eventos ANR e falhas do logcat desde o início de cada repetição; contagem por repetição e lista de eventos observados. Sem logcat legível, fica «não medido».</li><li><strong>Repetições:</strong> mediana e dispersão (amplitude e MAD) por versão. Regressão só quando a mediana de B piora e a diferença é maior do que o ruído observado (maior amplitude entre A e B), com pelo menos 2 medições válidas por versão. Execuções anormalmente lentas são assinaladas, mas não escondidas.</li><li><strong>Sem fabricação de valores:</strong> qualquer dado em falta fica «não medido» com o motivo, e não entra nos cálculos.</li><li><strong>Segurança:</strong> a medição não instala, não desinstala e não apaga dados da app. A instalação só existe no comando <code>instalar</code>, com o APK indicado pelo operador e confirmação expressa.</li><li><strong>Menu manual:</strong> opção <code>--menu-manual</code> (ou «menu.metodo = manual» no roteiro) para o operador assinalar «menu utilizável» com Enter quando a app não fornece esse sinal.</li></ul></section>
+<p class="rodape">Gerado por bancada-desempenho-android 1.0.0 em 2026-12-24T08:34:48+00:00.
+Ficheiro HTML offline, sem ligações nem recursos externos.</p>
+</main>
+</body>
+</html>

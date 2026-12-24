@@ -17,8 +17,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p entregas
-          curl -fsSL --retry 4 --retry-delay 5 -o entregas/Pixel_Quest_Comandos_Tateis.zip 'https://tmpfiles.org/dl/wFAAmYToIuNB/pixel_quest_comandos_tateis.zip'
-          curl -fsSL --retry 4 --retry-delay 5 -o entregas/Pixel_Oficina_de_Duelos.zip 'https://tmpfiles.org/dl/wKAxmyTYIIEl/pixel_oficina_de_duelos.zip'
+          curl -fsSL --retry 4 --retry-delay 5 -A 'Mozilla/5.0' -o entregas/Pixel_Quest_Comandos_Tateis.zip 'https://tmpfiles.org/dl/1798083679.f5d48930b226d023/wFAAmYToIuNB/pixel_quest_comandos_tateis.zip'
+          curl -fsSL --retry 4 --retry-delay 5 -A 'Mozilla/5.0' -o entregas/Pixel_Oficina_de_Duelos.zip 'https://tmpfiles.org/dl/1798083691.c287fc8fa122a2a5/wKAxmyTYIIEl/pixel_oficina_de_duelos.zip'
           printf '%s  %s\n' '9784c892dcb1a7fece801f382a3a8e2a20def3c877c00a7fcc5b5f62acaec6ae' 'entregas/Pixel_Quest_Comandos_Tateis.zip' 'c205a61f735e0cf0ef5c03757db0071a738f0fb7899dd8f4bcffd84df55e7e34' 'entregas/Pixel_Oficina_de_Duelos.zip' > /tmp/sums.txt
           sha256sum -c /tmp/sums.txt
           cp /tmp/sums.txt entregas/SHA256SUMS.txt

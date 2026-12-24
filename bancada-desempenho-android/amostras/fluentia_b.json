@@ -1,0 +1,390 @@
+{
+  "formato": "bancada-desempenho-android/1",
+  "fonte": "simulacao",
+  "gerado_em": "2026-12-24T08:35:00+00:00",
+  "jogo": "Fluentia World",
+  "app": "com.exemplo.fluentiaworld",
+  "etiqueta": "B — 1.1.0 (amostra)",
+  "roteiro": {
+    "jogo": "Fluentia World",
+    "menu": {
+      "metodo": "manual",
+      "tempo_maximo_s": 90.0,
+      "intervalo_s": 0.5,
+      "nota": "Por omissão o operador carrega Enter quando o menu aceitar toques. Para automatizar: metodo=uiautomator com seletor {texto, resource_id ou descricao} dentro da árvore da app, ou metodo=logcat com regex."
+    },
+    "assentar_menu_s": 1.0,
+    "minimo_fotogramas": 30,
+    "limiar_fotograma_ms": 16.7,
+    "etapas": [
+      {
+        "nome": "abertura_menu",
+        "acao": "esperar",
+        "amostrar_memoria": true,
+        "segundos": 3.0
+      },
+      {
+        "nome": "interacao_inicial",
+        "acao": "tocar",
+        "amostrar_memoria": true,
+        "x": 540,
+        "y": 1320
+      },
+      {
+        "nome": "partida_em_curso",
+        "acao": "esperar",
+        "amostrar_memoria": true,
+        "segundos": 8.0
+      }
+    ],
+    "descricao": "Roteiro adaptável de exemplo para medir a versão instalada do Fluentia World. Ajuste nomes de etapas, tempos e coordenadas ao menu real do jogo.",
+    "notas": "Coordenadas de exemplo para um ecrã 1080x2400. Substitua-as pelas posições reais do jogo. A memória PSS é amostrada no menu e depois de cada etapa. A fluidez só é medida se houver pelo menos 30 fotogramas."
+  },
+  "roteiro_caminho": "/workspace/chats/c50c91ead66fc2e9fe95e5ef/files/bancada-desempenho-android/roteiros/fluentia-world.json",
+  "roteiro_hash": "a35e937a7a06743a714790658fb6ceff3e60666ee446e7a75ff8a969e7368688",
+  "aparelho": {
+    "fabricante": "Fabricante fictício",
+    "modelo": "Modelo de amostra",
+    "android": "14",
+    "sdk": 34,
+    "impressao": "ficticio/amostra/fluentia",
+    "serie_hash": "e818e175ad62b1aa"
+  },
+  "condicoes": {
+    "bateria_pct": 78,
+    "carregando": false,
+    "temperatura_c": 31.5,
+    "brilho": 145,
+    "ecra_aceso": true,
+    "notas": "Amostra fictícia gerada pelo simulador local.",
+    "hora_local": "2026-12-24T08:34:48+00:00",
+    "menu_modo": "manual",
+    "menu_modo_forcado_manual": false,
+    "pausa_entre_repeticoes_s": 2.0
+  },
+  "app_info": {
+    "version_name": "1.1.0",
+    "version_code": 11,
+    "ultima_atualizacao": "2026-01-01 00:00:00",
+    "primeira_instalacao": "2026-01-01 00:00:00"
+  },
+  "repeticoes_pedidas": 3,
+  "repeticoes": [
+    {
+      "indice": 1,
+      "estado": "ok",
+      "erro": null,
+      "inicio": {
+        "via": "am_start",
+        "componente": "com.exemplo.fluentiaworld/.MainActivity",
+        "epoch_dispositivo": 1800001000,
+        "am_start_total_ms": 2900,
+        "am_start_wait_ms": 2900,
+        "nota_am_start": "TotalTime/WaitTime do am start -W são informativos e não são o tempo até o menu utilizável.",
+        "detalhe_menu": {
+          "confirmado_pelo_operador": true
+        }
+      },
+      "metricas": {
+        "arranque_ate_menu_ms": {
+          "valor": 3315,
+          "unidade": "ms",
+          "motivo": null
+        },
+        "memoria_menu_mb": {
+          "valor": 182.9,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "memoria_etapa_1": {
+          "valor": 196.2,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "memoria_etapa_2": {
+          "valor": 199.9,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "memoria_etapa_3": {
+          "valor": 336.0,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "fluidez_p90_ms": {
+          "valor": null,
+          "unidade": "ms",
+          "motivo": "apenas 12 fotogramas (mínimo 30) — não medido"
+        },
+        "fluidez_acima_limiar_pct": {
+          "valor": null,
+          "unidade": "%",
+          "motivo": "apenas 12 fotogramas (mínimo 30) — não medido"
+        },
+        "bloqueios_anr": {
+          "valor": 1,
+          "unidade": "contagem",
+          "motivo": null
+        },
+        "encerramentos_crash": {
+          "valor": 0,
+          "unidade": "contagem",
+          "motivo": null
+        }
+      },
+      "etapas": [
+        {
+          "indice": 1,
+          "nome": "abertura_menu",
+          "acao": "esperar",
+          "estado": "ok"
+        },
+        {
+          "indice": 2,
+          "nome": "interacao_inicial",
+          "acao": "tocar",
+          "estado": "ok"
+        },
+        {
+          "indice": 3,
+          "nome": "partida_em_curso",
+          "acao": "esperar",
+          "estado": "ok"
+        }
+      ],
+      "fluidez_detalhe": {
+        "fotogramas": 12,
+        "limiar_ms": 16.7,
+        "minimo_fotogramas": 30
+      },
+      "eventos": [
+        {
+          "tipo": "anr",
+          "hora_dispositivo": 1800001012.58,
+          "segundos_desde_inicio": 12.6,
+          "detalhe": "[0,1234,com.exemplo.fluentiaworld,0,ANR in com.exemplo.fluentiaworld (simulado) — UI bloqueada]",
+          "origem": "events"
+        }
+      ],
+      "monitorizacao": {
+        "motivo": null,
+        "buffers": {
+          "main": true,
+          "events": true
+        },
+        "aviso": null
+      }
+    },
+    {
+      "indice": 2,
+      "estado": "ok",
+      "erro": null,
+      "inicio": {
+        "via": "am_start",
+        "componente": "com.exemplo.fluentiaworld/.MainActivity",
+        "epoch_dispositivo": 1800001017,
+        "am_start_total_ms": 3000,
+        "am_start_wait_ms": 3000,
+        "nota_am_start": "TotalTime/WaitTime do am start -W são informativos e não são o tempo até o menu utilizável.",
+        "detalhe_menu": {
+          "confirmado_pelo_operador": true
+        }
+      },
+      "metricas": {
+        "arranque_ate_menu_ms": {
+          "valor": 3405,
+          "unidade": "ms",
+          "motivo": null
+        },
+        "memoria_menu_mb": {
+          "valor": 183.5,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "memoria_etapa_1": {
+          "valor": 196.8,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "memoria_etapa_2": {
+          "valor": 200.6,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "memoria_etapa_3": {
+          "valor": 342.5,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "fluidez_p90_ms": {
+          "valor": null,
+          "unidade": "ms",
+          "motivo": "apenas 12 fotogramas (mínimo 30) — não medido"
+        },
+        "fluidez_acima_limiar_pct": {
+          "valor": null,
+          "unidade": "%",
+          "motivo": "apenas 12 fotogramas (mínimo 30) — não medido"
+        },
+        "bloqueios_anr": {
+          "valor": 1,
+          "unidade": "contagem",
+          "motivo": null
+        },
+        "encerramentos_crash": {
+          "valor": 0,
+          "unidade": "contagem",
+          "motivo": null
+        }
+      },
+      "etapas": [
+        {
+          "indice": 1,
+          "nome": "abertura_menu",
+          "acao": "esperar",
+          "estado": "ok"
+        },
+        {
+          "indice": 2,
+          "nome": "interacao_inicial",
+          "acao": "tocar",
+          "estado": "ok"
+        },
+        {
+          "indice": 3,
+          "nome": "partida_em_curso",
+          "acao": "esperar",
+          "estado": "ok"
+        }
+      ],
+      "fluidez_detalhe": {
+        "fotogramas": 12,
+        "limiar_ms": 16.7,
+        "minimo_fotogramas": 30
+      },
+      "eventos": [
+        {
+          "tipo": "anr",
+          "hora_dispositivo": 1800001030.605,
+          "segundos_desde_inicio": 13.6,
+          "detalhe": "[0,1234,com.exemplo.fluentiaworld,0,ANR in com.exemplo.fluentiaworld (simulado) — UI bloqueada]",
+          "origem": "events"
+        }
+      ],
+      "monitorizacao": {
+        "motivo": null,
+        "buffers": {
+          "main": true,
+          "events": true
+        },
+        "aviso": null
+      }
+    },
+    {
+      "indice": 3,
+      "estado": "ok",
+      "erro": null,
+      "inicio": {
+        "via": "am_start",
+        "componente": "com.exemplo.fluentiaworld/.MainActivity",
+        "epoch_dispositivo": 1800001035,
+        "am_start_total_ms": 2960,
+        "am_start_wait_ms": 2960,
+        "nota_am_start": "TotalTime/WaitTime do am start -W são informativos e não são o tempo até o menu utilizável.",
+        "detalhe_menu": {
+          "confirmado_pelo_operador": true
+        }
+      },
+      "metricas": {
+        "arranque_ate_menu_ms": {
+          "valor": 3365,
+          "unidade": "ms",
+          "motivo": null
+        },
+        "memoria_menu_mb": {
+          "valor": 182.6,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "memoria_etapa_1": {
+          "valor": 195.9,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "memoria_etapa_2": {
+          "valor": 199.1,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "memoria_etapa_3": {
+          "valor": 338.2,
+          "unidade": "MB",
+          "motivo": null
+        },
+        "fluidez_p90_ms": {
+          "valor": null,
+          "unidade": "ms",
+          "motivo": "apenas 12 fotogramas (mínimo 30) — não medido"
+        },
+        "fluidez_acima_limiar_pct": {
+          "valor": null,
+          "unidade": "%",
+          "motivo": "apenas 12 fotogramas (mínimo 30) — não medido"
+        },
+        "bloqueios_anr": {
+          "valor": 1,
+          "unidade": "contagem",
+          "motivo": null
+        },
+        "encerramentos_crash": {
+          "valor": 0,
+          "unidade": "contagem",
+          "motivo": null
+        }
+      },
+      "etapas": [
+        {
+          "indice": 1,
+          "nome": "abertura_menu",
+          "acao": "esperar",
+          "estado": "ok"
+        },
+        {
+          "indice": 2,
+          "nome": "interacao_inicial",
+          "acao": "tocar",
+          "estado": "ok"
+        },
+        {
+          "indice": 3,
+          "nome": "partida_em_curso",
+          "acao": "esperar",
+          "estado": "ok"
+        }
+      ],
+      "fluidez_detalhe": {
+        "fotogramas": 12,
+        "limiar_ms": 16.7,
+        "minimo_fotogramas": 30
+      },
+      "eventos": [
+        {
+          "tipo": "anr",
+          "hora_dispositivo": 1800001047.82,
+          "segundos_desde_inicio": 12.8,
+          "detalhe": "[0,1234,com.exemplo.fluentiaworld,0,ANR in com.exemplo.fluentiaworld (simulado) — UI bloqueada]",
+          "origem": "events"
+        }
+      ],
+      "monitorizacao": {
+        "motivo": null,
+        "buffers": {
+          "main": true,
+          "events": true
+        },
+        "aviso": null
+      }
+    }
+  ],
+  "interrompido": null
+}

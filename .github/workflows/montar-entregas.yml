@@ -1,0 +1,38 @@
+name: Montar entregas
+
+on:
+  push:
+    paths:
+      - 'partes/**'
+
+permissions:
+  contents: write
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Juntar partes e criar ZIPs
+        run: |
+          set -euo pipefail
+          mkdir -p entregas
+          for nome in Pixel_Quest_Comandos_Tateis Pixel_Oficina_de_Duelos; do
+            if ls partes/${nome}.zip.part*.b64 >/dev/null 2>&1; then
+              cat partes/${nome}.zip.part*.b64 | tr -d '\n\r ' | base64 -d > entregas/${nome}.zip
+              echo "${nome}: $(stat -c%s entregas/${nome}.zip) bytes"
+            fi
+          done
+          sha256sum entregas/*.zip
+      - name: Guardar ZIPs no repositorio
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add entregas
+          if git diff --cached --quiet; then
+            echo 'Sem alteracoes.'
+            exit 0
+          fi
+          git commit -m 'Montar ZIPs das entregas Pixel Quest'
+          git push
